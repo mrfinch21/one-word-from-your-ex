@@ -37,6 +37,12 @@ const written = readFileSync("/output/entry.txt", "utf8");
 if (written !== WORD) {
   throw new Error("read-back verification failed: /output/entry.txt differs from the entry word");
 }
+if (Buffer.byteLength(written, "utf8") !== Buffer.byteLength(WORD, "utf8")) {
+  throw new Error("read-back verification failed: byte length mismatch");
+}
+if ([...written].length !== charCount) {
+  throw new Error("read-back verification failed: code point count mismatch");
+}
 
 console.log(
   `wrote /output/entry.txt (${charCount} code points, ${Buffer.byteLength(WORD, "utf8")} bytes)`,
